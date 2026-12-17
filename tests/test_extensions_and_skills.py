@@ -22,11 +22,19 @@ from volt_extensions import (
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_entrypoint_discovery_loads_all_six_extensions(tmp_path: Path):
+def test_entrypoint_discovery_loads_all_seven_extensions(tmp_path: Path):
     rt = ExtensionRuntime()
     rt.discover(discover_entry_points=True)
     ep_names = {ep.name for ep in importlib.metadata.entry_points(group="volt.extensions")}
-    expected = {"subagents", "plan-guard", "permission-gate", "protected-paths", "git-checkpoint", "cost-telemetry"}
+    expected = {
+        "subagents",
+        "plan-guard",
+        "permission-gate",
+        "protected-paths",
+        "git-checkpoint",
+        "cost-telemetry",
+        "compat-bridge",
+    }
     assert expected <= ep_names
     assert expected <= set(rt.extensions)
     activated = rt.activate_all()

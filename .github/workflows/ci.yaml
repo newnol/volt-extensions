@@ -41,15 +41,29 @@ jobs:
       - name: Verify entry-point discovery via volt CLI
         run: |
           volt ext list --json > /tmp/exts.json
+          volt adapt list --json > /tmp/adapters.json
           python - <<'PY'
           import json
           data = json.load(open("/tmp/exts.json"))
           names = {e["name"] for e in data["extensions"]}
-          expected = {"subagents", "plan-guard", "permission-gate", "protected-paths", "git-checkpoint", "cost-telemetry"}
+          expected = {
+              "subagents",
+              "plan-guard",
+              "permission-gate",
+              "protected-paths",
+              "git-checkpoint",
+              "cost-telemetry",
+              "compat-bridge",
+          }
           missing = expected - names
           assert not missing, f"Missing expected extensions: {missing}"
           for ext in data["extensions"]:
               if ext["name"] in expected:
                   assert ext["active"], f"Extension {ext['name']} failed activation: {ext}"
-          print("ENTRYPOINTS_ACTIVE_OK:", sorted(expected))
+          adata = json.load(open("/tmp/adapters.json"))
+          anames = {a["name"] for a in adata["ecosystem_adapters"]}
+          expected_adapters = {"agentskills", "mcp-json", "claude-code", "cursor", "pi-mono", "codex-gemini", "openapi"}
+          missing_adapters = expected_adapters - anames
+          assert not missing_adapters, f"Missing expected adapters: {missing_adapters}"
+          print("ENTRYPOINTS_ACTIVE_OK:", sorted(expected), sorted(expected_adapters))
           PY

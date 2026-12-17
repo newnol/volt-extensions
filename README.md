@@ -43,6 +43,19 @@ volt ext list
 | `protected-paths` | `hooks:mutate` | Fail-closed `tool_call` gate preventing accidental edits to `.env`, `.git/config`, SSH keys, and `secrets.*`. |
 | `git-checkpoint` | `hooks:read`, `session:write` | Records git `HEAD` and working-tree status snapshots as structured session entries. |
 | `cost-telemetry` | `hooks:read`, `session:write` | Tracks per-turn token usage, emits configurable USD threshold warnings, and stores run summaries. |
+| `compat-bridge` | `context:provide`, `hooks:read` | Opt-in budget-capped `ContextProvider` bridging `.cursor/rules/*.mdc`, `.cursorrules`, and `GEMINI.md` without polluting core. |
+
+## Universal Ecosystem & Protocol Adapters (`volt.adapters`)
+
+Verify installed converters with `volt adapt list` and preview or convert any external package into lazy `.volt/` artifacts with `volt adapt inspect <path>` / `volt adapt convert <path> --to .`:
+
+| Adapter | Priority | Converts Into Volt |
+| :--- | :--- | :--- |
+| `claude-code` | `40` | `.claude/skills`, `.claude/commands/*.md`, `.claude/agents/*.md`, `CLAUDE.md`, `.mcp.json` (+ hook migration warnings) |
+| `cursor` | `40` | `.cursor/rules/*.mdc` (globs + `alwaysApply`), `.cursorrules`, `.cursor/mcp.json` |
+| `pi-mono` | `40` | `.pi/skills`, `.pi/prompts`, `package.json` `pi` manifests, and TS extension stubs |
+| `codex-gemini` | `45` | `.codex/skills`, `.gemini/skills`, `.agent/skills`, `GEMINI.md`, `.codex/config.toml` MCP servers |
+| `openapi` | `50` | OpenAPI 3.x JSON/YAML specs into typed Volt HTTP `ToolSpec` extensions (`GET`/`HEAD` `ALLOW`, mutations `CONFIRM`) |
 
 ## Included Skills (`skills/`)
 

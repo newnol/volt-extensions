@@ -27,6 +27,14 @@ permission-gate = "volt_extensions.permission_gate:EXTENSION"
 protected-paths = "volt_extensions.protected_paths:EXTENSION"
 git-checkpoint = "volt_extensions.git_checkpoint:EXTENSION"
 cost-telemetry = "volt_extensions.cost_telemetry:EXTENSION"
+compat-bridge = "volt_extensions.compat_bridge:EXTENSION"
+
+[project.entry-points."volt.adapters"]
+claude-code = "volt_extensions.adapters:ClaudeCodeAdapter"
+cursor = "volt_extensions.adapters:CursorAdapter"
+pi-mono = "volt_extensions.adapters:PiMonoAdapter"
+codex-gemini = "volt_extensions.adapters:CodexGeminiAdapter"
+openapi = "volt_extensions.adapters:OpenAPIAdapter"
 
 [tool.setuptools.packages.find]
 where = ["src"]
