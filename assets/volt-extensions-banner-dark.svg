@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" fill="none">
+  <defs>
+    <pattern id="ve-grid-dark" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#131C2B" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="ve-amber-d" x1="90" y1="80" x2="260" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="1276" height="316" rx="22" fill="#0B0F17" stroke="#1E293B" stroke-width="2"/>
+  <rect x="16" y="16" width="1248" height="288" rx="14" fill="url(#ve-grid-dark)"/>
+
+  <!-- Modular node emblem -->
+  <rect x="56" y="48" width="224" height="224" rx="44" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="168" cy="160" r="84" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <path d="M116 112L168 214L220 112" stroke="url(#ve-amber-d)" stroke-width="20" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M84 190H110V138H124" stroke="#38BDF8" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M212 138H226V190H252" stroke="#38BDF8" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="214" y="64" width="38" height="38" rx="10" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="2"/>
+  <path d="M233 75V91M225 83H241" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Geometric vector VOLT wordmark + EXTENSIONS badge -->
+  <g fill="#F8FAFC">
+    <path d="M332 92H352L376 156L400 92H420L386 182H366Z"/>
+    <rect x="451" y="101" width="68" height="72" rx="34" stroke="#F8FAFC" stroke-width="18" fill="none"/>
+    <path d="M554 92H572V164H622V182H554Z"/>
+    <path d="M640 92H718V110H688V182H670V110H640Z"/>
+  </g>
+
+  <rect x="746" y="116" width="214" height="38" rx="19" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="853" y="140" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.5">EXTENSIONS</text>
+
+  <text x="332" y="218" fill="#E2E8F0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="2.4">MODULAR CAPABILITIES FOR THE VOLT HARNESS</text>
+  <rect x="332" y="242" width="8" height="8" rx="2" fill="#F59E0B"/>
+  <text x="350" y="250" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" letter-spacing="0.8">SUBAGENTS · PLAN-GUARD · PERMISSION GATES · SKILLS</text>
+
+  <!-- Right modular circuit panel -->
+  <rect x="984" y="54" width="240" height="212" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="1104" y="84" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1">PLUGGABLE TOPOLOGY</text>
+  <rect x="1034" y="102" width="140" height="30" rx="6" fill="#0B0F17" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="1104" y="121" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">volt.extensions</text>
+  <path d="M1104 132V156M1044 156H1164M1044 156V176M1104 156V176M1164 156V176" stroke="#38BDF8" stroke-width="1.5"/>
+  <rect x="1012" y="176" width="64" height="32" rx="6" fill="#0B0F17" stroke="#38BDF8" stroke-width="1"/>
+  <text x="1044" y="196" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">scout</text>
+  <rect x="1082" y="176" width="52" height="32" rx="6" fill="#0B0F17" stroke="#38BDF8" stroke-width="1"/>
+  <text x="1108" y="196" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">plan</text>
+  <rect x="1140" y="176" width="64" height="32" rx="6" fill="#0B0F17" stroke="#38BDF8" stroke-width="1"/>
+  <text x="1172" y="196" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10">gates</text>
+  <text x="1104" y="244" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">API >=1.0.0,&lt;2.0.0</text>
+</svg>

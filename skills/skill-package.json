@@ -1,0 +1,9 @@
+{
+  "name": "volt-skills",
+  "version": "0.1.0",
+  "skills": [
+    "systematic-debugging",
+    "empirical-ablation",
+    "subagent-delegation"
+  ]
+}

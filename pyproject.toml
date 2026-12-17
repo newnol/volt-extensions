@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volt-extensions"
+version = "0.1.0"
+description = "Official Pi-inspired modular extensions and skills for the Volt agent harness"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "newnol" }]
+dependencies = [
+    "volt @ git+https://github.com/newnol/volt.git",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[project.entry-points."volt.extensions"]
+subagents = "volt_extensions.subagents:EXTENSION"
+plan-guard = "volt_extensions.plan_guard:EXTENSION"
+permission-gate = "volt_extensions.permission_gate:EXTENSION"
+protected-paths = "volt_extensions.protected_paths:EXTENSION"
+git-checkpoint = "volt_extensions.git_checkpoint:EXTENSION"
+cost-telemetry = "volt_extensions.cost_telemetry:EXTENSION"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["volt_extensions*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "PTH", "RET"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

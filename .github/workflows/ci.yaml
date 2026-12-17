@@ -1,0 +1,55 @@
+name: CI
+
+env:
+  MSWEA_SILENT_STARTUP: "1"
+  MSWEA_CONFIGURED: "true"
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv and package
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/uv" pip install --python ${Python_ROOT_DIR} -e '.[dev]'
+
+      - name: Lint with ruff
+        run: ruff check src tests
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Verify entry-point discovery via volt CLI
+        run: |
+          volt ext list --json > /tmp/exts.json
+          python - <<'PY'
+          import json
+          data = json.load(open("/tmp/exts.json"))
+          names = {e["name"] for e in data["extensions"]}
+          expected = {"subagents", "plan-guard", "permission-gate", "protected-paths", "git-checkpoint", "cost-telemetry"}
+          missing = expected - names
+          assert not missing, f"Missing expected extensions: {missing}"
+          for ext in data["extensions"]:
+              if ext["name"] in expected:
+                  assert ext["active"], f"Extension {ext['name']} failed activation: {ext}"
+          print("ENTRYPOINTS_ACTIVE_OK:", sorted(expected))
+          PY
